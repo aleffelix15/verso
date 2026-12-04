@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useRef, Suspense } from "react";
+import { useState, useRef } from "react";
 import {
   Minus,
   Plus,
@@ -8,7 +8,6 @@ import {
   Ruler,
   ShoppingBag,
   Check,
-  Box,
   Heart,
   Truck,
   RefreshCcw,
@@ -21,13 +20,7 @@ import { ProductCard } from "@/components/store/product-card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { modelsRegistry } from "@/components/three/registry";
-import { ClientOnly } from "@/components/three/client-only";
 import React from "react";
-
-const LazyThreeViewer = React.lazy(() =>
-  import("@/components/three/three-viewer").then((m) => ({ default: m.ThreeViewer })),
-);
 import {
   motion,
   AnimatePresence,
@@ -72,13 +65,11 @@ function ProductDetails({ product: p }: { product: Product }) {
   const [size, setSize] = useState(p.sizes.length === 1 ? p.sizes[0] : "");
   const [color, setColor] = useState(p.colors[0] ?? "");
   const [quantity, setQuantity] = useState(1);
-  const [image, setImage] = useState<number | "3d">(0);
+  const [image, setImage] = useState<number>(0);
   const [zoom, setZoom] = useState(false);
   const [guide, setGuide] = useState(false);
   const [error, setError] = useState("");
   const [added, setAdded] = useState(false);
-
-  const Model = modelsRegistry[p.slug];
 
   const addToCartRef = useRef(null);
   const isAddToCartInView = useInView(addToCartRef, { margin: "0px 0px -100px 0px" });
@@ -143,50 +134,8 @@ function ProductDetails({ product: p }: { product: Product }) {
                 />
               </Button>
             ))}
-            {Model && (
-              <Button
-                variant="size"
-                className="h-[100px] min-w-[80px] p-0 relative flex flex-col items-center justify-center bg-muted/30 shrink-0 snap-center rounded-md"
-                onClick={() => setImage("3d")}
-                aria-label="Ver em 3D"
-              >
-                {image === "3d" && (
-                  <motion.div
-                    layoutId="imgIndicator"
-                    className="absolute inset-0 border-2 border-primary z-10 pointer-events-none rounded-md"
-                  />
-                )}
-                <Box className="w-5 h-5 text-muted-foreground" />
-                <span className="text-[10px] font-bold mt-1 text-muted-foreground tracking-widest">
-                  3D
-                </span>
-              </Button>
-            )}
           </div>
           <div className="flex-1 w-full shrink-0 min-w-0">
-            {image === "3d" && Model ? (
-              <div className="relative w-full overflow-hidden bg-muted flex aspect-[4/5] md:aspect-[5/6] rounded-md">
-                <ClientOnly>
-                  <Suspense
-                    fallback={
-                      <img
-                        src={p.images[0]}
-                        alt="Carregando 3D"
-                        className="opacity-50 object-cover w-full h-full"
-                      />
-                    }
-                  >
-                    <LazyThreeViewer
-                      key={p.slug}
-                      slug={p.slug}
-                      fallbackImage={p.images[0] ?? ""}
-                      animated={!prefersReducedMotion}
-                      color={color}
-                    />
-                  </Suspense>
-                </ClientOnly>
-              </div>
-            ) : (
               <Button
                 variant="ghost"
                 className="relative h-auto w-full p-0 overflow-hidden bg-muted aspect-[4/5] md:aspect-[5/6] rounded-md"
@@ -195,12 +144,12 @@ function ProductDetails({ product: p }: { product: Product }) {
               >
                 <AnimatePresence mode="wait">
                   <motion.img
-                    key={image as number}
+                    key={image}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.3 }}
-                    src={p.images[image as number]}
+                    src={p.images[image]}
                     alt={p.name}
                     className="w-full h-full object-cover"
                     width={1008}
@@ -212,7 +161,6 @@ function ProductDetails({ product: p }: { product: Product }) {
                   <ZoomIn className="size-5" />
                 </div>
               </Button>
-            )}
           </div>
         </div>
         <div className="product-detail md:sticky md:top-24 h-max">
@@ -499,7 +447,7 @@ function ProductDetails({ product: p }: { product: Product }) {
           <DialogTitle className="sr-only">{p.name} — foto ampliada</DialogTitle>
           <DialogDescription className="sr-only">Detalhes da peça.</DialogDescription>
           <img
-            src={image === "3d" ? p.images[0] : p.images[image as number]}
+            src={p.images[image]}
             alt={p.name}
             className="max-h-[78svh] w-full object-contain"
             width={1008}
