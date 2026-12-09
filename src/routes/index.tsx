@@ -202,6 +202,10 @@ export function Home() {
             width={1600}
             height={1008}
           />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#0E0E0E]/90 via-[#0E0E0E]/60 to-[#0E0E0E]/10"
+          />
           <div className="container-verso relative z-10 py-16 md:py-24 max-w-2xl">
             <p className="font-mono text-xs text-[#FF4D00] tracking-widest uppercase mb-3 font-semibold">
               PRIMEIRO CAPÍTULO / DROP 01
@@ -250,7 +254,7 @@ export function Home() {
               .map((p) => (
                 <div
                   key={p.slug}
-                  className="p-8 bg-[#F5F2EB] dark:bg-[#262626] border border-black/10 dark:border-white/10 flex flex-col justify-between hover:border-black/30 dark:hover:border-white/30 transition-colors"
+                  className="p-6 sm:p-8 bg-[#F5F2EB] dark:bg-[#262626] border border-black/10 dark:border-white/10 flex flex-col justify-between hover:border-black/30 dark:hover:border-white/30 transition-colors"
                 >
                   <div>
                     <div className="flex justify-between items-center mb-6">
@@ -271,7 +275,7 @@ export function Home() {
                   <Link
                     to="/produto/$slug"
                     params={{ slug: p.slug }}
-                    className="mt-8 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#0E0E0E] dark:text-[#EDEAE4] hover:text-[#FF4D00] dark:hover:text-[#FF4D00] transition-colors group"
+                    className="mt-6 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#0E0E0E] dark:text-[#EDEAE4] hover:text-[#FF4D00] dark:hover:text-[#FF4D00] transition-colors group"
                   >
                     CONHECER A PEÇA{" "}
                     <ArrowRight
@@ -304,7 +308,7 @@ export function Home() {
             <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-6">
           <div className="flex flex-col">
             <div className="aspect-[4/5] md:aspect-square overflow-hidden bg-[#1E1E1E]">
               <img
