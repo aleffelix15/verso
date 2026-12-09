@@ -143,7 +143,7 @@ export function ProductCard({ product }: { product: Product }) {
           {/* Wishlist toggle button */}
           <button
             type="button"
-            className="absolute top-2.5 right-2.5 z-20 p-2 rounded-full bg-white/80 dark:bg-black/60 hover:bg-white dark:hover:bg-black/90 text-[#0E0E0E] dark:text-[#EDEAE4] transition-all backdrop-blur-xs shadow-xs"
+            className="absolute top-2 right-2 z-20 flex size-8 min-h-0 min-w-0 items-center justify-center rounded-full bg-white/70 dark:bg-black/60 hover:bg-white dark:hover:bg-black/90 text-[#0E0E0E] dark:text-[#EDEAE4] transition-all backdrop-blur-xs before:absolute before:-inset-1.5 before:content-['']"
             onClick={toggleFav}
             aria-label={
               isFav
@@ -153,7 +153,7 @@ export function ProductCard({ product }: { product: Product }) {
             aria-pressed={isFav}
           >
             <Heart
-              size={18}
+              size={16}
               className="transition-transform duration-200 hover:scale-110"
               fill={isFav ? "#FF4D00" : "transparent"}
               stroke={isFav ? "#FF4D00" : "currentColor"}
