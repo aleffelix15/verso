@@ -1,74 +1,69 @@
 # Verso Streetwear
 
-Crie um site completo de e-commerce (landing + loja) para uma marca de moda cristã streetwear voltada a jovens de 16 a 28 anos. Idioma: português do Brasil. Mobile-first.
+Loja online (landing + e-commerce) de uma marca de streetwear com fé de forma sutil, voltada a jovens de 16 a 28 anos. Todo o conteúdo está em português do Brasil.
 
-CONCEITO
-A marca é streetwear de verdade que carrega fé de forma sutil e autêntica. Nada de visual "igreja", pombas, cruzes gigantes, tipografia cursiva ou clichês. A fé aparece na mensagem, nos detalhes e nas referências bíblicas discretas, não em símbolos óbvios. Referência de vibe: Aimé Leon Dore, Essentials, Carhartt WIP, com alma e propósito.
+**Site:** https://verso-puce.vercel.app
 
-NOME PROVISÓRIO: VERSO (alusão a "versículo", sem ser literal)
-Tagline: "Fé que veste."
+> **Status:** em preparação para o lançamento. O checkout, o frete e o webhook de pagamento estão implementados e testados, mas ainda faltam itens do checklist de go-live em [`DEPLOY.md`](DEPLOY.md), como a persistência completa de pedidos e o teste de ponta a ponta no sandbox do Mercado Pago.
 
-IDENTIDADE VISUAL
+## O que tem
 
-- Paleta: preto off-black (#0E0E0E), off-white/cimento (#EDEAE4), cinza chumbo, com UM acento: laranja queimado (#E4572E) usado só em botões e detalhes.
-- Tipografia: títulos em sans condensada bold, em caixa alta (ex.: Anton ou Bebas Neue); corpo em Inter. Citações bíblicas em mono pequena (ex.: JetBrains Mono), estilo "etiqueta de roupa".
-- Estilo: grid limpo, muito espaço, fotos grandes, bordas retas, microtextura de grão no hero. Sem gradientes coloridos, sem emojis.
-- Animações sutis: fade-up ao rolar, hover com zoom leve nos produtos, marquee de texto no topo.
+- **Loja e produto:** catálogo, páginas de produto, favoritos e carrinho (`src/routes`, `src/components/store`).
+- **Checkout com Mercado Pago:** cria a preferência de pagamento no servidor, com páginas de retorno de sucesso, pendente e recusado.
+- **Webhook:** `/api/webhook/mercadopago` recebe as notificações de pagamento.
+- **Frete:** cálculo por região do CEP, com consulta ao ViaCEP e frete grátis acima de R$ 299,00.
+- **Tema claro e escuro**, rolagem suave e animações.
+- **Páginas legais:** privacidade, termos, trocas e contato.
+- **SEO:** `sitemap.xml` e `robots.txt` gerados pelas rotas.
 
-ESTRUTURA DA HOME
+## Tecnologias
 
-1. Barra de aviso rolando (marquee): "FRETE GRÁTIS ACIMA DE R$ 299 • DROP 01 DISPONÍVEL • PARCELE EM 3X"
-2. Header minimalista: logo à esquerda, menu (Loja, Drops, Sobre, Contato), ícones de busca e sacola.
-3. Hero em tela cheia: foto de jovem com moletom oversized em cenário urbano, título grande "FÉ QUE VESTE.", subtítulo "Streetwear com propósito. Sem fantasia.", botão laranja "Ver Drop 01".
-4. Faixa de manifesto (3 colunas): "Feito pra rua", "Escrito com propósito", "Edição limitada".
-5. Grid "Mais vendidos" (4 produtos): card com foto, nome, preço, segundo ângulo no hover.
-6. Seção "O Drop": banner largo com a coleção atual e contagem regressiva.
-7. Seção "Versos" (diferencial): peças com estampas baseadas em versículos discretos (ex.: "Jo 1:5", "Sl 23", "Is 41:10") em tipografia pequena e posicionamento de etiqueta. Cada card mostra a referência e uma frase curta explicando o significado.
-8. Prova social: grid estilo Instagram com fotos de clientes + 3 depoimentos curtos.
-9. Sobre a marca (resumo): texto curto e honesto sobre ser jovem, cristão e criar roupa que não precisa explicar quem você é.
-10. Newsletter: "Entra pra lista. Drops primeiro." (campo de e-mail).
-11. Footer: links, redes sociais, formas de pagamento, política de troca.
+React 19, TypeScript, [TanStack Start](https://tanstack.com/start) (rotas e funções de servidor), Vite, Tailwind CSS v4, shadcn/ui (Radix), Framer Motion, React Hook Form + Zod, Mercado Pago SDK e Supabase (pedidos). Deploy na Vercel.
 
-PÁGINAS
+## Como rodar
 
-- /loja: filtros (categoria, tamanho, cor, preço), grid responsivo, ordenação.
-- /produto/:slug: galeria com zoom, seletor de tamanho com guia de medidas, cor, quantidade, botão "Adicionar à sacola", acordeões (descrição, tecido, cuidados, troca), seção "O verso" mostrando a referência bíblica da peça e seu significado, produtos relacionados.
-- Sacola lateral (drawer) com subtotal, cálculo de frete por CEP e botão de finalizar via WhatsApp.
-- /sobre e /contato.
+Requer uma versão recente do Node.js (os testes foram rodados no Node 26).
 
-PRODUTOS DE EXEMPLO (use dados mockados)
-Camiseta Oversized "Luz" R$ 129 • Moletom Boxy "Salmo 23" R$ 249 • Boné 5 painéis "Verso" R$ 99 • Jaqueta Coach "Graça" R$ 289 • Calça Cargo "Firme" R$ 219 • Camiseta "Isaías 41" R$ 119.
-Use imagens placeholder de qualidade (Unsplash, moda streetwear, pessoas jovens e diversas).
-
-REGRAS DE TOM
-Voz direta, jovem, confiante. Frases curtas. Zero pregação, zero "irmão/irmã" forçado. A marca convida, não cobra.
-
-TÉCNICO
-React + TypeScript + Tailwind + Framer Motion. Estado da sacola em contexto global. Dados dos produtos em arquivo local fácil de editar. SEO básico, meta tags, favicon e imagens com lazy loading. Botão flutuante de WhatsApp discreto.
-
-## Desenvolvimento
-
-```sh
-git clone <url-do-repositorio>
-cd verso-streetwear
-npm i
-npm run dev
+```bash
+npm install
+cp .env.example .env     # preencha as variáveis (veja abaixo)
+npm run dev              # http://localhost:5173
 ```
 
-## Build de Produção
+### Variáveis de ambiente
 
-```sh
-npm run build
-npm run preview
+| Variável                                                | Para quê                                                                           |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `MP_ACCESS_TOKEN`, `MP_PUBLIC_KEY`, `MP_WEBHOOK_SECRET` | Mercado Pago (necessárias em produção)                                             |
+| `PUBLIC_SITE_URL`                                       | Origem pública HTTPS da loja (em desenvolvimento pode ser `http://localhost:5173`) |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`             | Banco de pedidos, somente no servidor                                              |
+| `FREIGHT_API_TOKEN`                                     | Opcional, para um provedor real de frete                                           |
+
+Segredos nunca devem usar o prefixo `VITE_`, porque iriam para o navegador.
+
+## Scripts
+
+| Comando          | O que faz                                   |
+| ---------------- | ------------------------------------------- |
+| `npm run dev`    | Servidor de desenvolvimento                 |
+| `npm run build`  | Build de produção                           |
+| `npm test`       | Testes (Vitest)                             |
+| `npm run lint`   | ESLint + Prettier                           |
+| `npm run format` | Formata o código com Prettier               |
+| `npm run smoke`  | Teste de fumaça de renderização no servidor |
+
+## Estrutura
+
+```
+src/
+  routes/       páginas e rotas de API (loja, produto, pagamento, webhook)
+  components/   componentes da loja e de interface (ui)
+  server/       checkout, frete e pedidos (funções de servidor)
+  data/         catálogo de produtos
+  lib/          validação, ViaCEP, ambiente, utilitários
+docs/migrations/  SQL do banco de pedidos
 ```
 
-## Deploy na Vercel
+## Implantação e segurança
 
-O projeto usa TanStack Start com Nitro para gerar a saída de deploy da Vercel. Configure em **Vercel > Settings > Environment Variables**:
-
-- `MP_ACCESS_TOKEN` — token privado do Mercado Pago.
-- `MP_WEBHOOK_SECRET` — segredo de assinatura de notificações do Mercado Pago.
-- `PUBLIC_SITE_URL` — domínio real do site, incluindo `https://` (por exemplo, `https://seudominio.com`).
-- `FREIGHT_API_TOKEN` — opcional; token da API de frete.
-
-No painel do Mercado Pago, cadastre a URL de webhook `{PUBLIC_SITE_URL}/api/webhook/mercadopago` e habilite notificações de pagamento.
+Veja [`DEPLOY.md`](DEPLOY.md) para as variáveis na Vercel, o webhook do Mercado Pago, a política de segurança de conteúdo (CSP) e o checklist de go-live.
