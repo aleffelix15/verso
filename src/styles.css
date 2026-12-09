@@ -1244,3 +1244,10 @@
     transition: none !important;
   }
 }
+
+/* Barra "Adicionar" fixa no celular: reserva espaço no fim do rodapé */
+@media (max-width: 639px) {
+  body:has(.mobile-buy-bar) .site-footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
