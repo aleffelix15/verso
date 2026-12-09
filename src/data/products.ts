@@ -29,6 +29,8 @@ import community from "@/assets/community.jpg";
 import exodo from "@/assets/exodo.jpg";
 import arca from "@/assets/arca.jpg";
 import vigia from "@/assets/vigia.jpg";
+import isaias from "@/assets/isaias.jpg";
+import meias from "@/assets/meias.jpg";
 export { hero, community };
 export type Product = {
   slug: string;
@@ -128,7 +130,7 @@ export const products: Product[] = [
     shortName: "Camiseta “Isaías 41”",
     priceCents: 11900,
     category: "Camisetas",
-    images: [tshirt],
+    images: [isaias],
     sizes: ["P", "M", "G", "GG"],
     colors: ["Preto lavado"],
     verse: "IS 41:10",
@@ -430,7 +432,7 @@ export const products: Product[] = [
     shortName: "Meias Kit 3 pares “Passo”",
     priceCents: 5900,
     category: "Acessórios",
-    images: [cap],
+    images: [meias],
     sizes: ["Único"],
     colors: ["Preto lavado", "Cimento", "Off-white"],
     verse: "SL 37:23",
