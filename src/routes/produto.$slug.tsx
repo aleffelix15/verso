@@ -502,7 +502,7 @@ function ProductDetails({ product: p }: { product: Product }) {
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed bottom-0 left-0 w-full z-50 p-4 pb-safe bg-background/90 backdrop-blur-md border-t border-border sm:hidden"
+            className="mobile-buy-bar fixed bottom-0 left-0 w-full z-50 p-4 pb-safe bg-background/90 backdrop-blur-md border-t border-border sm:hidden"
           >
             <div className="flex gap-2">
               <motion.div whileTap={{ scale: prefersReducedMotion ? 1 : 0.97 }} className="flex-1">
