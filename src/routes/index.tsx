@@ -106,7 +106,7 @@ export function Home() {
               alt="Modelo usando streetwear oversized VERSO em cenário urbano de arquitetura brutalista"
               width={1600}
               height={1200}
-              className="w-full h-full object-cover object-center lg:object-top"
+              className="w-full h-full object-cover object-[78%_center] lg:object-top"
               fetchPriority="high"
             />
             {/* Drop pagination indicator on the right edge */}
@@ -214,7 +214,8 @@ export function Home() {
               Modelagens oversized, tecidos encorpados de até 400 g/m² e versos que carregam
               verdade. Sem fantasia. Feito pra rua.
             </p>
-            <div className="flex flex-wrap items-center gap-6">
+            {/* Banner sempre escuro: o cinza do tema claro some sobre a foto. */}
+            <div className="flex flex-wrap items-center gap-6 [--chalk:#c9c6bf] [--color-chalk:#c9c6bf]">
               <Link
                 to="/drops"
                 className="inline-flex items-center gap-3 bg-[#FF4D00] text-white px-8 py-4 text-xs font-semibold uppercase tracking-widest hover:bg-[#E04400] transition-colors"
@@ -286,7 +287,7 @@ export function Home() {
 
       {/* 9. SEÇÃO EDITORIAL “NA RUA COM VERSO.” (COMMUNITY) */}
       <section className="container-verso section-space pt-0">
-        <div className="flex justify-between items-end mb-10 border-b border-black/10 dark:border-white/10 pb-6">
+        <div className="flex flex-wrap justify-between items-end gap-x-6 gap-y-3 mb-10 border-b border-black/10 dark:border-white/10 pb-6">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-[#0E0E0E]/60 dark:text-[#A0A0A0] mb-2 font-medium">
               EDITORIAL URBANO
@@ -309,7 +310,7 @@ export function Home() {
               <img
                 src={hero}
                 alt="Moletom Boxy VERSO em uso urbano"
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                className="w-full h-full object-cover object-[80%_center] grayscale hover:grayscale-0 transition-all duration-500"
                 loading="lazy"
                 width={800}
                 height={1000}
@@ -319,7 +320,7 @@ export function Home() {
               “O caimento oversized e a mensagem me acompanham no corre diário.”
             </p>
             <span className="mt-2 font-mono text-[10px] uppercase tracking-wider text-[#FF4D00] font-semibold">
-              Moletom Boxy “Graça” · São Paulo
+              Moletom Boxy “Salmo 23” · São Paulo
             </span>
           </div>
 
@@ -357,7 +358,7 @@ export function Home() {
               “Qualidade brutal do tecido e acabamento de etiqueta impecável.”
             </p>
             <span className="mt-2 font-mono text-[10px] uppercase tracking-wider text-[#FF4D00] font-semibold">
-              Jaqueta Coach “Firme” · Belo Horizonte
+              Jaqueta Coach “Graça” · Belo Horizonte
             </span>
           </div>
         </div>

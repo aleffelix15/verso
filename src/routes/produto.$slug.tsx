@@ -258,7 +258,7 @@ function ProductDetails({ product: p }: { product: Product }) {
               </Button>
             </div>
             <motion.div
-              className="flex-1"
+              className="min-w-0 flex-1"
               style={{ x: springX, y: springY }}
               onMouseMove={handleMouse}
               onMouseLeave={resetMouse}

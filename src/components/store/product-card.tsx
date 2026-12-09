@@ -170,12 +170,12 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
 
         {/* Product meta & info */}
-        <div className="product-info mt-3 flex justify-between items-start gap-2">
+        <div className="product-info mt-3 flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-start sm:gap-2">
           <div className="min-w-0 flex-1">
             <span className="block font-mono text-[10px] tracking-widest text-[#0E0E0E]/60 dark:text-[#A0A0A0] uppercase mb-1">
               {product.category}
             </span>
-            <h3 className="product-name font-semibold text-xs sm:text-sm text-[#0E0E0E] dark:text-[#F5F5F5] truncate">
+            <h3 className="product-name font-semibold text-xs sm:text-sm text-[#0E0E0E] dark:text-[#F5F5F5] leading-snug line-clamp-2">
               {product.shortName}
             </h3>
             {/* Color swatches */}
@@ -190,7 +190,7 @@ export function ProductCard({ product }: { product: Product }) {
               ))}
             </div>
           </div>
-          <div className="text-right shrink-0">
+          <div className="shrink-0 sm:text-right">
             <span className="product-price text-xs sm:text-sm font-semibold text-[#0E0E0E] dark:text-[#F5F5F5]">
               {money(product.priceCents)}
             </span>

@@ -122,7 +122,7 @@ function Shop() {
           TODAS AS PEÇAS.
         </h1>
         <p className="mt-3 text-xs sm:text-sm text-[#0E0E0E]/70 dark:text-[#A0A0A0] max-w-lg">
-          Essenciais no corte. Intencionais nos detalhes. 28 peças do Drop 01.
+          Essenciais no corte. Intencionais nos detalhes. {products.length} peças do Drop 01.
         </p>
       </div>
 
@@ -147,10 +147,10 @@ function Shop() {
               value={sort}
               onChange={(e) => setSort(e.target.value)}
               aria-label="Ordenar produtos"
-              className="bg-transparent border border-black/20 dark:border-white/20 text-xs px-3 py-2 font-mono uppercase focus:outline-none focus:border-[#FF4D00] text-[#0E0E0E] dark:text-[#EDEAE4] dark:bg-[#1E1E1E]"
+              className="shrink-0 bg-transparent border border-black/20 dark:border-white/20 text-xs px-3 py-2 font-mono uppercase focus:outline-none focus:border-[#FF4D00] text-[#0E0E0E] dark:text-[#EDEAE4] dark:bg-[#1E1E1E]"
             >
               <option value="featured" className="dark:bg-[#1E1E1E]">
-                Mais relevantes
+                Relevantes
               </option>
               <option value="low" className="dark:bg-[#1E1E1E]">
                 Menor preço

@@ -222,6 +222,41 @@
   font-size: clamp(38px, 5vw, 44px);
   line-height: 1;
   padding-top: 5px;
+  white-space: nowrap;
+}
+
+/* Celular: a logo ocupa o próprio tamanho e os ícones encolhem para caber sem sobrepor. */
+@media (max-width: 639px) {
+  .site-header {
+    grid-template-columns: auto 1fr;
+    column-gap: 8px;
+  }
+
+  .site-header .header-actions {
+    gap: 0;
+  }
+
+  .site-header .header-actions > * {
+    width: 38px;
+    min-width: 38px;
+  }
+}
+
+@media (max-width: 379px) {
+  .site-header .brand {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 339px) {
+  .site-header .brand {
+    font-size: 26px;
+  }
+
+  .site-header .header-actions > * {
+    width: 34px;
+    min-width: 34px;
+  }
 }
 
 .site-nav {
@@ -704,18 +739,29 @@
 
 .newsletter-form {
   display: flex;
-  flex-direction: column;
-  gap: 15px;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.newsletter-form button {
+  flex: none;
+  border: 1px solid var(--border);
 }
 
 @media (min-width: 640px) {
   .newsletter-form {
-    flex-direction: row;
+    gap: 15px;
     border-bottom: 1px solid var(--ink);
+  }
+
+  .newsletter-form button {
+    border: 0;
   }
 }
 
 .newsletter-form input {
+  min-width: 0;
   flex: 1;
   border: 1px solid var(--border);
   padding: 15px 10px;
@@ -738,6 +784,10 @@
 
 /* Footer */
 .site-footer {
+  /* O rodapé é sempre escuro; no tema claro o cinza padrão ficava invisível sobre ele. */
+  --chalk: #a0a0a0;
+  --color-chalk: #a0a0a0;
+  --color-muted-foreground: #a0a0a0;
   background: #0e0e0e;
   color: #edeae4;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -776,7 +826,7 @@
 .footer-links {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 2px;
   font-size: 12px;
 }
 
@@ -933,7 +983,7 @@
 /* Product Layout */
 .product-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(15px, 5vw, 65px);
   padding-top: clamp(20px, 4vw, 30px);
   padding-bottom: clamp(40px, 8vw, 70px);
