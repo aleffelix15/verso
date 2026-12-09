@@ -304,13 +304,13 @@ export function Home() {
             <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="flex flex-col">
-            <div className="aspect-[4/5] overflow-hidden bg-[#1E1E1E]">
+            <div className="aspect-[4/5] md:aspect-square overflow-hidden bg-[#1E1E1E]">
               <img
                 src={hero}
                 alt="Moletom Boxy VERSO em uso urbano"
-                className="w-full h-full object-cover object-[80%_center] grayscale hover:grayscale-0 transition-all duration-500"
+                className="w-full h-full object-cover object-[80%_20%] grayscale hover:grayscale-0 transition-all duration-500"
                 loading="lazy"
                 width={800}
                 height={1000}
@@ -325,11 +325,11 @@ export function Home() {
           </div>
 
           <div className="flex flex-col">
-            <div className="aspect-[4/5] overflow-hidden bg-[#1E1E1E]">
+            <div className="aspect-[4/5] md:aspect-square overflow-hidden bg-[#1E1E1E]">
               <img
                 src={community}
                 alt="Camiseta Oversized VERSO na rua"
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                className="w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-500"
                 loading="lazy"
                 width={800}
                 height={1000}
@@ -340,25 +340,6 @@ export function Home() {
             </p>
             <span className="mt-2 font-mono text-[10px] uppercase tracking-wider text-[#FF4D00] font-semibold">
               Camiseta “Luz” · Curitiba
-            </span>
-          </div>
-
-          <div className="flex flex-col">
-            <div className="aspect-[4/5] overflow-hidden bg-[#1E1E1E]">
-              <img
-                src={products[3]?.images[0] ?? hero}
-                alt="Jaqueta Coach VERSO"
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
-                loading="lazy"
-                width={800}
-                height={1000}
-              />
-            </div>
-            <p className="mt-4 text-xs sm:text-sm text-[#0E0E0E]/80 dark:text-[#A0A0A0] italic leading-relaxed">
-              “Qualidade brutal do tecido e acabamento de etiqueta impecável.”
-            </p>
-            <span className="mt-2 font-mono text-[10px] uppercase tracking-wider text-[#FF4D00] font-semibold">
-              Jaqueta Coach “Graça” · Belo Horizonte
             </span>
           </div>
         </div>
