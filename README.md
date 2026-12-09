@@ -2,7 +2,7 @@
 
 Loja online (landing + e-commerce) de uma marca de streetwear com fé de forma sutil, voltada a jovens de 16 a 28 anos. Todo o conteúdo está em português do Brasil.
 
-**Site:** https://verso-puce.vercel.app
+**Site:** https://verso-five-psi.vercel.app
 
 > **Status:** em preparação para o lançamento. O checkout, o frete e o webhook de pagamento estão implementados e testados, mas ainda faltam itens do checklist de go-live em [`DEPLOY.md`](DEPLOY.md), como a persistência completa de pedidos e o teste de ponta a ponta no sandbox do Mercado Pago.
 

@@ -323,7 +323,7 @@ export function StoreShell({ children }: { children: ReactNode }) {
               <p className="footer-heading">AJUDA</p>
               <Button
                 variant="header"
-                className="h-auto justify-start p-0 text-[11px]"
+                className="h-auto justify-start p-0 text-[11px] text-[#EDEAE4] hover:bg-transparent hover:text-[#FF4D00]"
                 onClick={() => setPolicy("Entrega e frete")}
               >
                 Entrega e frete

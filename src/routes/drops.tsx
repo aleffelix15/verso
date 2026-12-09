@@ -9,7 +9,7 @@ export const Route = createFileRoute("/drops")({
   head: () =>
     pageHead(
       "Drop 01 — O essencial",
-      "O primeiro capítulo da VERSO. 28 peças essenciais, fé nos detalhes e edição limitada.",
+      `O primeiro capítulo da VERSO. ${products.length} peças essenciais, fé nos detalhes e edição limitada.`,
       "/drops",
     ),
   component: Drops,
@@ -32,8 +32,8 @@ function Drops() {
             <br />O ESSENCIAL.
           </h1>
           <p className="mb-5 max-w-sm text-xs leading-6">
-            28 peças. Uma essência. Modelagens livres, tecidos encorpados e uma mensagem que não
-            precisa gritar.
+            {products.length} peças. Uma essência. Modelagens livres, tecidos encorpados e uma
+            mensagem que não precisa gritar.
           </p>
           <Button variant="brand" asChild>
             <Link to="/loja">
