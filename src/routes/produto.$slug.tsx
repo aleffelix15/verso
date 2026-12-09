@@ -110,31 +110,30 @@ function ProductDetails({ product: p }: { product: Product }) {
       </div>
       <section className="container-verso product-layout">
         <div className="flex flex-col-reverse md:flex-row gap-3 items-start w-full">
-          <div className="flex flex-row md:flex-col gap-3 overflow-x-auto snap-x snap-mandatory w-full md:w-[80px] md:shrink-0 hide-scrollbar pb-2 md:pb-0">
-            {p.images.map((img, i) => (
-              <Button
-                variant="size"
-                className="h-[100px] min-w-[80px] p-0 relative shrink-0 snap-center overflow-hidden rounded-md"
-                key={img}
-                onClick={() => setImage(i)}
-                aria-label={`Foto ${i + 1}`}
-              >
-                {i === image && (
-                  <motion.div
-                    layoutId="imgIndicator"
-                    className="absolute inset-0 border-2 border-primary z-10 pointer-events-none rounded-md"
+          {p.images.length > 1 && (
+            <div className="flex flex-row md:flex-col gap-3 overflow-x-auto snap-x snap-mandatory w-full md:w-[80px] md:shrink-0 hide-scrollbar pb-2 md:pb-0">
+              {p.images.map((img, i) => (
+                <Button
+                  variant="size"
+                  className="h-[100px] min-w-[80px] p-0 relative shrink-0 snap-center overflow-hidden rounded-md"
+                  key={img}
+                  onClick={() => setImage(i)}
+                  aria-label={`Foto ${i + 1}`}
+                >
+                  {i === image && (
+                    <div className="absolute inset-0 border-2 border-primary z-10 pointer-events-none rounded-md" />
+                  )}
+                  <img
+                    src={img}
+                    alt={`Ângulo ${i + 1}`}
+                    width={80}
+                    height={100}
+                    className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity"
                   />
-                )}
-                <img
-                  src={img}
-                  alt={`Ângulo ${i + 1}`}
-                  width={80}
-                  height={100}
-                  className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity"
-                />
-              </Button>
-            ))}
-          </div>
+                </Button>
+              ))}
+            </div>
+          )}
           <div className="flex-1 w-full shrink-0 min-w-0">
             <Button
               variant="ghost"
