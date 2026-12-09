@@ -136,31 +136,31 @@ function ProductDetails({ product: p }: { product: Product }) {
             ))}
           </div>
           <div className="flex-1 w-full shrink-0 min-w-0">
-              <Button
-                variant="ghost"
-                className="relative h-auto w-full p-0 overflow-hidden bg-muted aspect-[4/5] md:aspect-[5/6] rounded-md"
-                onClick={() => setZoom(true)}
-                aria-label="Ampliar foto do produto"
-              >
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={image}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    src={p.images[image]}
-                    alt={p.name}
-                    className="w-full h-full object-cover"
-                    width={1008}
-                    height={1200}
-                    fetchPriority="high"
-                  />
-                </AnimatePresence>
-                <div className="absolute bottom-4 right-4 bg-background/50 rounded-full p-2 backdrop-blur-md">
-                  <ZoomIn className="size-5" />
-                </div>
-              </Button>
+            <Button
+              variant="ghost"
+              className="relative h-auto w-full p-0 overflow-hidden bg-muted aspect-[4/5] md:aspect-[5/6] rounded-md"
+              onClick={() => setZoom(true)}
+              aria-label="Ampliar foto do produto"
+            >
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={image}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  src={p.images[image]}
+                  alt={p.name}
+                  className="w-full h-full object-cover"
+                  width={1008}
+                  height={1200}
+                  fetchPriority="high"
+                />
+              </AnimatePresence>
+              <div className="absolute bottom-4 right-4 bg-background/50 rounded-full p-2 backdrop-blur-md">
+                <ZoomIn className="size-5" />
+              </div>
+            </Button>
           </div>
         </div>
         <div className="product-detail md:sticky md:top-24 h-max">
