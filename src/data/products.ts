@@ -31,6 +31,7 @@ import arca from "@/assets/arca.jpg";
 import vigia from "@/assets/vigia.jpg";
 import isaias from "@/assets/isaias.jpg";
 import meias from "@/assets/meias.jpg";
+import mochila from "@/assets/mochila.jpg";
 export { hero, community };
 export type Product = {
   slug: string;
@@ -447,7 +448,7 @@ export const products: Product[] = [
     shortName: "Mochila “Jornada”",
     priceCents: 18900,
     category: "Acessórios",
-    images: [leva],
+    images: [mochila],
     sizes: ["Único"],
     colors: ["Preto lavado", "Chumbo"],
     verse: "SL 121:8",
